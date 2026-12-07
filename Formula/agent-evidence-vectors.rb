@@ -3,8 +3,8 @@ class AgentEvidenceVectors < Formula
 
   desc "Conformance corpora and reference verifiers for agent evidence records"
   homepage "https://github.com/probityai/agent-evidence-vectors"
-  url "https://files.pythonhosted.org/packages/ef/35/f1f7718218925ec2f26f058cb64df3d780f6270eb84ed073d8d03cf78b2b/agent_evidence_vectors-0.40.0.tar.gz"
-  sha256 "2f69a97b4eecea5dd270a14906dc68615f04bfd85b4f9121290ccc951601bb2f"
+  url "https://files.pythonhosted.org/packages/80/96/eb476aeef7b5d2016faef06197b6f466cf72b589ec2131e8c016defc99a2/agent_evidence_vectors-0.41.0.tar.gz"
+  sha256 "d1d666fffdaae97d8cb2dc80034160d407c9dedf539e822d64eaae11150375a5"
   license "Apache-2.0"
 
   depends_on "python@3.14"
