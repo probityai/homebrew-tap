@@ -3,8 +3,8 @@ class ProbityVerify < Formula
 
   desc "Check claims against pinned evidence offline, with replayable decisions"
   homepage "https://github.com/probityai/probity/tree/main/packages/probity-verify"
-  url "https://files.pythonhosted.org/packages/ae/04/1c0bf82f6bd21f93f5abdc88a7f03a550a7a4d4fb122247a802036cb3473/probity_verify-0.5.1.tar.gz"
-  sha256 "7278825840ec00463e72a82e3f1d172578ce175a9ac65d9936cd032300a169b3"
+  url "https://files.pythonhosted.org/packages/b9/12/1ddddb84979b5f6cbe102d2505e795dc264c489c25e413604cfd487a7fe4/probity_verify-0.5.2.tar.gz"
+  sha256 "e995158e0e30b713826237410728a81e00bdae7fc35d2598f88ed2f5dd43a5d6"
   license "Apache-2.0"
 
   depends_on "cryptography"
@@ -12,8 +12,8 @@ class ProbityVerify < Formula
   depends_on "python@3.14"
 
   resource "agent-evidence-verify" do
-    url "https://files.pythonhosted.org/packages/7c/1b/546cf0bcd2e67bf213e625bb147d580cfef296f4ba5268482c1fe666378b/agent_evidence_verify-0.5.1.tar.gz"
-    sha256 "c12710089e6abc559ca79b8c15e3b2982f368ec5392d66dd1dd00d835aabf3ec"
+    url "https://files.pythonhosted.org/packages/a8/6f/514e589d26aec58394f562309a2272f72edbe5496f8240b217c07c2c0dde/agent_evidence_verify-0.14.0.tar.gz"
+    sha256 "73e76251a687b989cce959f0c7a629d498fa10abe131e965e20737468f986036"
   end
 
   resource "agent-evidence-vocabulary" do
@@ -22,8 +22,8 @@ class ProbityVerify < Formula
   end
 
   resource "pyyaml" do
-    url "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz"
-    sha256 "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f"
+    url "https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe/pyyaml-6.0.5.tar.gz"
+    sha256 "0a4ff1cc504d5eb9d6b29df2b701379809d9a98a6d30c09a0ae135feb9b3b5f4"
   end
 
   def install
