@@ -78,7 +78,7 @@ jobs:
       HOMEBREW_NO_AUTO_UPDATE: "1"
     steps:
       - id: brew
-        uses: Homebrew/actions/setup-homebrew@adc387859055a3361ce97cd8b835d79563269a3f # main
+        uses: Homebrew/actions/setup-homebrew@8cb84bb24421587dec8b6428eaff69339e71b29c # main
       - run: brew style probityai/tap/${{ matrix.formula }}
       - run: brew audit --strict probityai/tap/${{ matrix.formula }}
       - run: brew install --build-from-source --verbose probityai/tap/${{ matrix.formula }}
