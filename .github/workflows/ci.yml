@@ -83,6 +83,44 @@ jobs:
       - run: brew audit --strict probityai/tap/${{ matrix.formula }}
       - run: brew install --build-from-source --verbose probityai/tap/${{ matrix.formula }}
       - run: brew test --verbose probityai/tap/${{ matrix.formula }}
+      - name: Upgrade the verifier from 0.5.1 and compare both launchers
+        if: matrix.formula == 'probity-verify'
+        shell: bash
+        run: |
+          set -euo pipefail
+          formula=probityai/tap/probity-verify
+          file="$(brew --repository probityai/tap)/Formula/probity-verify.rb"
+          scratch="$(mktemp -d)"
+          cp "$file" "$scratch/current.rb"
+          trap 'cp "$scratch/current.rb" "$file"' EXIT
+
+          installed_version() {
+            "$(brew --prefix "$formula")/libexec/bin/python" -c \
+              'from importlib.metadata import version; print(version("probity-verify"))'
+          }
+
+          # Start with the last formula before 0.5.2, including its original resources.
+          previous=305b5b4eee969889a65996655b48f785c1614f24
+          curl -fsSL --retry 3 -o "$scratch/previous.rb" \
+            "https://raw.githubusercontent.com/probityai/homebrew-tap/$previous/Formula/probity-verify.rb"
+          expected=5539237653faed082e88468a284aca9edd6a6667e681ca4598fdfbb0c53310a5
+          (cd "$scratch" && echo "$expected  previous.rb" | shasum -a 256 -c -)
+          target="$(installed_version)"
+          test "$target" != 0.5.1
+          brew uninstall "$formula"
+          cp "$scratch/previous.rb" "$file"
+          brew install --build-from-source "$formula"
+          test "$(installed_version)" = 0.5.1
+          brew test "$formula"
+
+          cp "$scratch/current.rb" "$file"
+          brew upgrade --build-from-source "$formula"
+          test "$(installed_version)" = "$target"
+          brew test "$formula"
+          prefix="$(brew --prefix "$formula")"
+          "$prefix/bin/probity-verify" --help > "$scratch/compatibility"
+          "$prefix/libexec/bin/agent-evidence-verify" --help > "$scratch/canonical"
+          diff -u "$scratch/canonical" "$scratch/compatibility"
 
   # The one status the main ruleset requires. It runs even when a job fails or
   # is skipped, and passes only when every job it needs passed or was skipped
