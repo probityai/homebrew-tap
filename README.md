@@ -8,6 +8,8 @@ For anyone on macOS or Linux who wants these tools on their path without managin
 brew install probityai/tap/probity-verify
 ```
 
+The verifier formula keeps its original Homebrew name. It includes the current Python reader, [agent-evidence-verify](https://pypi.org/project/agent-evidence-verify/), and preserves older commands.
+
 Each formula installs one pinned PyPI release into its own virtual environment. `brew test` runs the tool, and CI builds and tests every formula from source on macOS and Linux.
 
 | Formula | Commands | Source |
@@ -24,4 +26,4 @@ brew install probityai/tap/agent-evidence-vectors
 agent-evidence-vectors
 ```
 
-The same packages install with `pip`, for example `pip install probity-verify`. Issues with a tool belong in its source repository; issues with a formula belong here.
+For new Python projects, run `python -m pip install agent-evidence-verify`. Existing Python projects can keep the `probity-verify` compatibility package while they migrate. Issues with a tool belong in its source repository. Issues with a formula belong here.
